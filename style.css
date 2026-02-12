@@ -1,0 +1,396 @@
+/* === GENERAL RESET === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f4ff;
+  color: #000;
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+body.dark-mode {
+  background: #1e1e2f;
+  color: #fff;
+}
+
+/* === LOGIN SCREEN === */
+.login-screen {
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: rgba(0,0,0,0.4);
+  z-index: 10;
+}
+
+.login-card {
+  background:#fff;
+  padding:2rem;
+  border-radius:15px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.2);
+  text-align:center;
+  width:300px;
+  transition: transform 0.3s;
+}
+
+.login-card input {
+  width: 100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.login-card button {
+  padding:10px 20px;
+  background:#4a90e2;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-card button:hover {
+  transform: translateY(-2px);
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* === DASHBOARD === */
+.dashboard {
+  max-width: 950px;
+  margin:auto;
+  padding:2rem;
+  background:#fff;
+  border-radius:15px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.1);
+  transition: background 0.3s, color 0.3s;
+  position:relative;
+}
+
+body.dark-mode .dashboard {
+  background:#2e2e3e;
+  color:#fff;
+}
+
+/* HEADER */
+header {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom:1rem;
+}
+
+#dark-toggle-btn {
+  padding:8px 12px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#dark-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* NAV */
+nav {
+  display:flex;
+  justify-content:space-around;
+  margin-bottom:1rem;
+  background:#4a90e2;
+  padding:10px;
+  border-radius:10px;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+nav button {
+  flex:1;
+  min-width:90px;
+  margin:0 5px;
+  padding:10px;
+  background:#fff;
+  color:#4a90e2;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+nav button:hover {
+  transform: translateY(-2px);
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  background:#e2e8ff;
+}
+
+body.dark-mode nav {
+  background:#3a3a4f;
+}
+
+body.dark-mode nav button {
+  background:#555;
+  color:white;
+}
+
+/* === TABS === */
+.tab {
+  display:none;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.tab.active {
+  display:block;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* === CHAT === */
+.chat-box {
+  background:#f5f9ff;
+  height:300px;
+  overflow-y:auto;
+  border:2px solid #d0dfff;
+  padding:1rem;
+  border-radius:8px;
+  margin-bottom:1rem;
+  display:flex;
+  flex-direction:column;
+}
+
+body.dark-mode .chat-box {
+  background:#3a3a4f;
+  border-color:#555;
+}
+
+.user-msg, .bot-msg {
+  margin-bottom:10px;
+  padding:8px 12px;
+  border-radius:8px;
+  max-width:75%;
+}
+
+.user-msg {
+  background:#dbe9ff;
+  align-self:flex-start;
+}
+
+.bot-msg {
+  background:#4a90e2;
+  color:white;
+  align-self:flex-end;
+}
+
+body.dark-mode .user-msg {background:#555; color:white;}
+body.dark-mode .bot-msg {background:#5a9df0;}
+
+/* Chat input */
+.input-area {
+  display:flex;
+  gap:10px;
+}
+.hidden {
+  display: none !important;
+}
+
+.input-area input {
+  flex:1;
+  padding:10px;
+  border:2px solid #cfdfff;
+  border-radius:6px;
+}
+
+body.dark-mode .input-area input {
+  background:#3a3a4f;
+  color:white;
+  border-color:#666;
+}
+
+.input-area button {
+  padding:10px 15px;
+  background:#4a90e2;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+body.dark-mode .input-area button {
+  background:#5a9df0;
+}
+
+/* === NOTES === */
+textarea {
+  width:100%;
+  height:200px;
+  border:2px solid #d2e0ff;
+  border-radius:10px;
+  padding:1rem;
+  font-size:1rem;
+}
+
+body.dark-mode textarea {
+  background:#3a3a4f;
+  color:white;
+  border-color:#666;
+}
+
+#notes-area + button {
+  margin-top:10px;
+  padding:8px 12px;
+  border:none;
+  border-radius:8px;
+  background:#4a90e2;
+  color:white;
+  cursor:pointer;
+}
+
+/* === GAME TABS === */
+.game-tabs {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:1rem;
+}
+
+.game-tabs button {
+  padding:8px 12px;
+  background:#dbe9ff;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.game-tabs button:hover {
+  transform:translateY(-2px);
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+body.dark-mode .game-tabs button {
+  background:#555;
+  color:white;
+}
+
+.game-tab {display:none;}
+.game-tab.active {display:block;}
+
+/* === QUIZ === */
+#quiz-question {font-size:1.1rem; margin-bottom:10px;}
+#quiz-options li {
+  padding:10px;
+  margin:6px 0;
+  background:#e9efff;
+  border-radius:6px;
+  cursor:pointer;
+  list-style:none;
+  transition:0.3s;
+}
+
+#quiz-options li.correct {background:#c8f7c5;}
+#quiz-options li.wrong {background:#f7c5c5;}
+
+body.dark-mode #quiz-options li {background:#444; color:white;}
+
+#quiz-result {margin-top:10px; font-weight:bold; color:#2a7a2a;}
+
+/* === TIC TAC TOE === */
+.board {
+  display:grid;
+  grid-template-columns:repeat(3,80px);
+  grid-template-rows:repeat(3,80px);
+  gap:10px;
+  justify-content:center;
+  margin:1rem 0;
+}
+
+.cell {
+  background:#e6f0ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  font-weight:bold;
+  border:2px solid #a0c0ff;
+  cursor:pointer;
+  border-radius:10px;
+  transition:0.2s;
+}
+
+.cell:hover {background:#d0e7ff;}
+body.dark-mode .cell {background:#444; border-color:#666;}
+
+#game-status {text-align:center; font-weight:bold; font-size:1.1rem; margin-bottom:10px;}
+
+/* === ROCK PAPER SCISSORS === */
+.rps-area {text-align:center; margin-top:1rem;}
+.rps-area button {
+  margin:5px;
+  padding:10px 15px;
+  background:#dbe9ff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.2s;
+}
+.rps-area button:hover {background:#c5ddff;}
+body.dark-mode .rps-area button {background:#555; color:white;}
+#rps-result, #rps-score {margin-top:10px; font-weight:bold;}
+
+/* === MEMORY CARD GAME === */
+#memory-board {
+  display:grid;
+  grid-template-columns:repeat(4,60px);
+  grid-gap:10px;
+  justify-content:center;
+  margin-top:1rem;
+}
+
+.memory-card {
+  background:#dbe9ff;
+  font-size:2rem;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:60px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.memory-card:hover {transform:scale(1.1);}
+body.dark-mode .memory-card {background:#555; color:white;}
+
+#memory-status {text-align:center; font-weight:bold; margin-top:10px;}
+
+/* === FOOTER SUBTLE CREDIT === */
+footer {
+  text-align:center;
+  font-size:0.8rem;
+  margin-top:2rem;
+  color:#aaa;
+}
+body.dark-mode footer {color:#888;}
+
+/* === RESPONSIVE === */
+@media (max-width:600px){
+  .dashboard {padding:1rem;}
+  .board {grid-template-columns:repeat(3,60px); grid-template-rows:repeat(3,60px);}
+  nav {flex-direction:column;}
+  .game-tabs {flex-direction:column;}
+  #memory-board {grid-template-columns:repeat(4,50px);}
+}
